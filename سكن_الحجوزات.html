@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <title>تسجيل الدخول - فندق سكن</title>
+    <link rel="stylesheet" href="سكن_الحجوزات.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-box user-box">
+            <h2>تسجيل دخول مستخدم</h2>
+            <input type="text" id="user-name" placeholder="اسم المستخدم">
+            <input type="password" id="user-pass" placeholder="كلمة المرور">
+            <button onclick="loginUser()">دخول</button>
+        </div>
+
+        <div class="login-box admin-box">
+            <h2>تسجيل دخول مسؤول</h2>
+            <input type="password" id="admin-pass" placeholder="كلمة مرور المسؤول">
+            <button onclick="loginAdmin()">دخول المسؤول</button>
+            <p id="error-msg" style="color: red; display: none;">كلمة المرور غير صحيحة!</p>
+        </div>
+    </div>
+
+    <script src="سكن_الحجوزات.js"></script>
+</body>
+
+</html>

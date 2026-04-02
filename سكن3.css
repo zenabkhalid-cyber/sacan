@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+body {
+    /* خلفية هادئة للصفحة لتوسط البطاقة */
+    background-color: #f7f9fc;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* لمنع شريطي التمرير */
+}
+
+/* تنسيق البطاقة الرئيسية البيضاء */
+.success-card {
+    background-color: white;
+    padding: 60px 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 100%;
+    max-width: 450px;
+    /* تأثير ظهور البطاقة نفسها عند الدخول */
+    animation: slideInUp 0.7s ease-out;
+}
+
+/* --- تنسيق شارة التحقق التفاعلية --- */
+.verification-icon-container {
+    background-image: url();
+    display: flex;
+    justify-content: center;
+    margin-bottom: 30px;
+}
+
+/* تنسيق الصورة نفسها */
+.verification-badge {
+    width: 120px; /* عرض الشارة */
+    height: auto;
+    /* تحديد أن الانتقال (الأنيميشن) سيكون ناعماً */
+    transition: all 0.4s ease-in-out;
+    filter: drop-shadow(0 2px 5px rgba(29, 161, 242, 0.3)); /* ظل خفيف باللون الأزرق */
+}
+
+/* --- تأثير الحركة عند مرور الماوس (Hover) --- */
+.verification-badge:hover {
+    transform: scale(1.15) rotate(-10deg); /* تكبير بسيط مع دوران عكسي خفيف */
+    filter: drop-shadow(0 5px 15px rgba(29, 161, 242, 0.6)); /* ظل أزرق أقوى */
+}
+
+/* تنسيق النصوص */
+h1 {
+    color: #333;
+    font-size: 26px;
+    margin-bottom: 15px;
+}
+
+p {
+    color: #666;
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+/* تنسيق الزر الجديد للذهاب لصفحة جديدة */
+.proceed-btn {
+    background-color: #2b1b17; /* لون الزر الغامق من التصميم السابق */
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+.proceed-btn:hover {
+    background-color: #402c28; /* لون أفتح قليلاً عند Hover */
+}
+
+/* أنيميشن دخول الصفحة */
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}

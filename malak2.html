@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <!-- Bootstrap CSS -->
+  <link href=  rel="stylesheet">
+  <style>
+    .r {
+      background: #ff0303;
+      border: 1px solid #504e4e;
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container"> 
+    <div class="row">
+      <!-- يظهر فقط في الشاشات الصغيرة جدا (XS) -->
+      <div class="col-12 d-block d-sm-none">
+        <div class="r">📱 هذه الرسالة تظهر فقط في الشاشة الصغيرة جدًا (XS)</div>
+      </div>
+
+      <!-- يظهر في جميع الشاشات ما عدا المتوسطة -->
+      <div class="col-12 d-none d-sm-block d-md-none d-lg-block">
+        <div class="r">💻 هذه الرسالة تختفي في الشاشة المتوسطة وتظهر في باقي الأحجام</div>
+      </div>
+
+          <div class="col-lg-6 col-12">
+        <div class="r">bootstrap</div>
+      </div>
+      <div class="col-lg-6 col-12">
+        <div class="r">bootstrap</div>
+      </div>
+      
+      
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+

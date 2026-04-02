@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض صور فندق تاج سبأ</title>
+    <style>
+        :root {
+            --google-blue: #1a73e8;
+            --text-gray: #5f6368;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            background-color: #fff;
+        }
+
+
+        .nav-wrapper {
+            border-bottom: 1px solid #e0e0e0;
+            background: #fff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0 40px;
+        }
+
+        .photos-nav {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .photos-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 20px 2px;
+            color: var(--text-gray);
+            border-bottom: 3px solid transparent;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-item.active {
+            color: var(--google-blue);
+            border-bottom: 3px solid var(--google-blue);
+            font-weight: bold;
+        }
+
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(3,
+
+                    1fr);
+            gap: 12px;
+            padding: 25px 40px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+
+        .gallery-container.single-view {
+            grid-template-columns: 1fr;
+        }
+
+        .photo-box {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #f1f3f4;
+            display: block;
+        }
+
+        .single-view .photo-box {
+
+            height: 600px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nav-wrapper">
+        <nav class="photos-nav">
+            <div class="nav-item active" onclick="updatePhotos('all', this)">كل الصور</div>
+            <div class="nav-item" onclick="updatePhotos('guests', this)">صور من نزلاء الفندق</div>
+            <div class="nav-item" onclick="updatePhotos('owner', this)">متوفرة من المالك</div>
+            <div class="nav-item" onclick="updatePhotos('rooms', this)">الغرف</div>
+
+            <div class="nav-item" onclick="updatePhotos('exterior', this)">مشاهدة خارجية</div>
+            <div class="nav-item" onclick="updatePhotos('amenities', this)">وسائل الراحة</div>
+            <div class="nav-item" onclick="updatePhotos('food', this)">الطعام والشراب</div>
+            <div class="nav-item" onclick="updatePhotos('v360', this)">عرض بزاوية 360 درجة</div>
+        </nav>
+    </div>
+
+    <div id="galleryGrid" class="gallery-container">
+    </div>
+
+    <script>
+        // ضع هنا أسماء الصور الموجودة في جهازك 
+
+        // ملاحظة: تأكد من كتابة .jpg أو .png حسب نوع الصورة لديك
+        const photoData = {
+            'all': [
+                'IMG-20260331-WA0010.jpg',
+                'IMG-20260331-WA0011.jpg',
+                'IMG-20260331-WA0012.jpg',
+                ' IMG-20260331-WA0013.jpg',
+                ' IMG-20260331-WA0014.jpg',
+                ' IMG-20260331-WA0015.jpg',
+                ' IMG-20260331-WA0016.jpg',
+                ' IMG-20260331-WA0017.jpg',
+                ' IMG-20260331-WA0033.jpg',
+                ' IMG-20260331-WA0018.jpg',
+
+                ' IMG-20260331-WA0040.jpg',
+                ' IMG-20260331-WA0032.jpg',
+                'IMG-20260331-WA0030.jpg',
+                ' IMG-20260331-WA0014.jpg',
+                ' IMG-20260331-WA0039.jpg',
+                'IMG-20260331-WA0045.jpg',
+                'IMG-20260331-WA0044.jpg',
+                'IMG-20260331-WA0043.jpg',
+                'IMG-20260331-WA0041.jpg',
+                'df669ce71f7617506900adc0872ebbee.jpg',
+                'd028dfc9114d2086c19d750d2e4af1f5.jpg',
+            ],
+            'guests': [
+                ' IMG-20260331-WA0040.jpg',
+                'IMG-20260331-WA0041.jpg',
+                'IMG-20260331-WA0039.jpg',
+                'IMG-20260331-WA0043.jpg',
+                'IMG-20260331-WA0044.jpg',
+                'IMG-20260331-WA0045.jpg',
+            ],
+            'owner': [
+                'IMG-20260331-WA0045.jpg',
+                'IMG-20260330-WA0059.jpg',
+                'IMG-20260330-WA0060.jpg',
+                'IMG-20260331-WA0017.jpg',
+                'df669ce71f7617506900adc0872ebbee.jpg',
+                'd028dfc9114d2086c19d750d2e4af1f5.jpg',
+            ],
+            'rooms': [
+                'IMG-20260331-WA0010.jpg',
+                'IMG-20260331-WA0011.jpg',
+                'IMG-20260331-WA0012.jpg',
+                ' IMG-20260331-WA0013.jpg',
+                ' IMG-20260331-WA0014.jpg',
+                ' IMG-20260331-WA0015.jpg',
+                ' IMG-20260331-WA0016.jpg',
+                ' IMG-20260331-WA0033.jpg',
+                ' IMG-20260331-WA0018.jpg',
+            ],
+            'exterior': [
+                'IMG-20260331-WA0034.jpg',
+                'IMG-20260331-WA0028.jpg',
+                'IMG-20260331-WA0019.jpg',
+            ],
+            'amenities': [
+                'IMG-20260331-WA0029.jpg',
+                'IMG-20260331-WA0042.jpg',
+                'IMG-20260331-WA0040.jpg',
+
+            ],
+            'food': [
+                'IMG-20260331-WA0045.jpg',
+                'IMG-20260331-WA0044.jpg',
+                'IMG-20260331-WA0038.jpg',
+            ],
+            'v360': [
+                'IMG-20260330-WA0060.jpg',
+            ]
+        };
+
+        function updatePhotos(category, element) {
+            // 1. تحديث شكل الروابط
+
+            const items = document.querySelectorAll('.nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            if (element) element.classList.add('active');
+
+            // 2. تنظيف الصور الحالية
+            const grid = document.getElementById('galleryGrid');
+            grid.innerHTML = '';
+
+            // 3. ضبط وضعية الـ 360 درجة
+            if (category === 'v360') {
+                grid.classList.add('single-view');
+            } else {
+                grid.classList.remove('single-view');
+            }
+
+            // 4. جلب الصور وعرضها
+
+            const images = photoData[category] || [];
+
+            if (images.length === 0 && category !== 'all') {
+                grid.innerHTML = '<p style="padding:20px; color:gray;">لا توجد صور في هذا القسم حالياً.</p>';
+            }
+
+            images.forEach(imageName => {
+                const img = document.createElement('img');
+                // المسار المباشر (يفترض أن الصور بجانب ملف الـ HTML)
+                img.src = imageName;
+                img.className = 'photo-box';
+                img.alt = "صورة الفندق";
+
+                // في حال لم يجد الصورة (خطأ في الاسم مثلاً)
+
+                img.onerror = function () {
+                    this.src = 'https://via.placeholder.com/800x600?text=Image+Not+Found';
+                };
+
+                grid.appendChild(img);
+            });
+        }
+
+        // تشغيل الصفحة عند البداية
+        window.onload = () => {
+            updatePhotos('all', document.querySelector('.nav-item.active'));
+        };
+    </script>
+
+</body>
+
+</html>

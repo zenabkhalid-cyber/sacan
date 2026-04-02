@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراجعات فندق تاج سبأ - متكامل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --google-blue: #1a73e8;
+            --text-gray: #70757a;
+            --border-color: #dadce0;
+            --star-gold: #fbbc04;
+            --green-positive: #1e8e3e;
+            --red-negative: #d93025;
+            --bg-light: #f1f3f4;
+        }
+
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #fff;
+            direction: rtl;
+            color: #202124;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+            border-right: 1px solid #eee;
+            border-left: 1px solid #eee;
+        }
+
+        /* --- 1. تنسيق كود المراجعات (الذي طلبتهِ) --- */
+        .reviews-summary-container {
+            padding: 15px;
+            background: white;
+            border-bottom: 8px solid var(--bg-light);
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .summary-header h3 {
+            font-size: 18px;
+
+            font-weight: 400;
+            margin: 0;
+        }
+
+        .info-icon {
+            border: 1px solid #dadce0;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: var(--text-gray);
+        }
+
+        .rating-flex {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .bars-col {
+            flex: 1;
+            margin-left: 30px;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 4px;
+        }
+
+        .star-label {
+            font-size: 12px;
+            color: var(--text-gray);
+            width: 10px;
+        }
+
+        .bar-bg {
+            flex: 1;
+            height: 8px;
+            background: #e8eaed;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--star-gold);
+            border-radius: 4px;
+        }
+
+        .rating-number-col {
+            text-align: center;
+            min-width: 100px;
+        }
+
+        .big-number {
+            font-size: 54px;
+            font-weight: 400;
+            line-height: 1;
+        }
+
+        .stars-display {
+            color: var(--star-gold);
+            font-size: 16px;
+            margin: 8px 0;
+        }
+
+        .star-empty {
+            color: #e8eaed;
+        }
+
+        .review-count {
+            font-size: 13px;
+            color: var(--text-gray);
+        }
+
+        .separator {
+            border: 0;
+            border-top: 1px solid #e8eaed;
+            margin: 20px 0;
+        }
+
+        .other-sites {
+            font-size: 14px;
+            color: var(--text-gray);
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .reviews-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .write-review {
+            color: var(--google- blue);
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .search-box {
+            position: relative;
+            background: var(--bg-light);
+            border-radius: 24px;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .search-box input {
+            background: transparent;
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        /* --- 2. تنسيق كود الفلترة والتبويبات (كودكِ) --- */
+        .tabs-container {
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            background: white;
+            z-index: 100;
+        }
+
+        .tabs {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 0 5px;
+        }
+
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-item {
+            padding: 15px 20px;
+            color: var(--text-gray);
+            text-decoration: none;
+            font-size: 14px;
+            white-space: nowrap;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab-item.active {
+            color: var(--google-blue);
+            border-bottom-color: var(--google-blue);
+            font-weight: 500;
+        }
+
+        .filters-wrapper {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+
+        .filters::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter-btn {
+            border: 1px solid var(--border-color);
+            background: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap:
+
+                6px;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #e8f0fe;
+            border-color: var(--google-blue);
+            color: var(--google-blue);
+        }
+
+        .stats-panel {
+            display: none;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .stats-panel.show {
+            display: block;
+        }
+
+        .stat-bar-container {
+            display: flex;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .pos-fill {
+            background: var(--green-positive);
+            height: 100%;
+        }
+
+        .neg-fill {
+            background: var(--red-negative);
+            height: 100%;
+        }
+
+        .sort-section {
+            padding: 15px;
+            position: relative;
+            border-bottom: 1px solid #eee;
+        }
+
+        .sort-trigger {
+            background: var(--bg-light);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 50px;
+            right: 15px;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            z-index: 100;
+            width: 160px;
+        }
+
+        .dropdown-menu.show {
+            display: block;
+        }
+
+        .dropdown-item {
+            padding: 12px 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .dropdown-item:hover {
+            background: var(--bg-light);
+        }
+
+        .reviews-list {
+            padding: 10px 0;
+        }
+
+        .review-card {
+            padding: 20px 15px;
+            border-bottom: 1px solid #eee;
+            animation: slideUp 0.4s ease;
+        }
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            border-top: 1px solid var(--border-color);
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="reviews-summary-container">
+
+            <div class="summary-header">
+                <span class="info-icon">ⓘ</span>
+                <h3>ملخّص المراجعات على Google</h3>
+            </div>
+
+            <div class="rating-flex">
+                <div class="rating-number-col">
+                    <div class="big-number">4.2</div>
+                    <div class="stars-display">
+                        <span>★</span><span>★</span><span>★</span><span>★</span><span class="star-empty">★</span>
+                    </div>
+                    <div class="review-count">1,638 مراجعة</div>
+                </div>
+
+                <div class="bars-col">
+                    <div class="bar-row"><span class="star-label">5</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span class="star-label">4</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 25%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span class="star-label">3</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 15%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span class="star-label">2</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span class="star-label">1</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 8%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="separator">
+
+            <div class="other-sites">مراجعات على مواقع سفر أخرى</div>
+            <div class="reviews-actions">
+                <div class="write-review" onclick="alert('فتح صفحة كتابة مراجعة')"><i class="far fa-edit"></i> كتابة
+                    مراجعة</div>
+                <div class="section-title">المراجعات</div>
+            </div>
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" placeholder="البحث في الآراء">
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <div class="tabs" id="mainTabs">
+                <div class="tab-item active" onclick="activateTab(this)">نظرة عامة</div>
+                <div class="tab-item" onclick="activateTab(this)">الأسعار</div>
+                <div class="tab-item" onclick="activateTab(this)">المراجعات</div>
+                <div class="tab-item" onclick="activateTab(this)">الموقع</div>
+                <div class="tab-item" onclick="activateTab(this)">صور</div>
+                <div class="tab-item" onclick="activateTab(this)">التفاصيل</div>
+            </div>
+        </div>
+
+        <div class="filters-wrapper">
+            <div class="filters">
+                <div class="filter-btn active" onclick="toggleStats('all', this)">كل الصور</div>
+                <div class="filter-btn" onclick="toggleStats('fitness', this)">
+                    <i class="fas fa-thumbs-up" style="color:#1e8e3e"></i> مرافق لياقة بدنية
+
+                    (36)
+                </div>
+                <div class="filter-btn" onclick="toggleStats('business', this)">
+                    <i class="fas fa-thumbs-up" style="color:#1e8e3e"></i> مرافق الأعمال (22)
+                </div>
+            </div>
+
+            <div id="statsPanel" class="stats-panel">
+                <div id="statTitle" style="font-weight: bold; font-size: 14px; margin-bottom: 5px;">مرافق اللياقة</div>
+                <div style="font-size: 12px; color: var(--text-gray);">تمت الإشارة إليها في مراجعات Google</div>
+                <div class="stat-bar-container">
+                    <div id="posBar" class="pos-fill" style="width: 82%;"></div>
+                    <div id="negBar" class="neg-fill" style="width: 9%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-size: 12px;">
+                    <span style="color: var(--green-positive);">نسبة المراجعات الإيجابية 82%</span>
+                    <span style="color: var(--red-negative);">نسبة السلبية 9%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="sort-section">
+            <div class="sort-trigger" id="sortBtn">
+                <span id="currentSort">الأكثر فائدة</span> <i class="fas fa-caret-down"></i>
+            </div>
+            <div class="dropdown-menu" id="sortMenu">
+                <div class="dropdown-item" onclick="sortReviews('الأكثر فائدة')">الأكثر فائدة</div>
+                <div class="dropdown-item" onclick="sortReviews('الأحدث')">الأحدث</div>
+                <div class="dropdown-item" onclick="sortReviews('أعلى تقييم')">أعلى تقييم</div>
+                <div class="dropdown-item" onclick="sortReviews('أدنى تقييم')">أدنى تقييم</div>
+            </div>
+        </div>
+
+        <div id="reviewsList" class="reviews-list">
+        </div>
+    </div>
+
+    <div class="sticky-footer">
+        <div style="font-size: 13px; color: var(--
+
+google-blue); font-weight: bold;">31 مارس - 1 أبريل</div>
+        <button
+            style="background: var(--google-blue); color: #fff; border: none; padding: 12px 30px; border-radius: 25px; font-weight: bold; width: 60%;">الاطلاع
+            على الأسعار</button>
+    </div>
+
+    <script>
+        const reviewsData = [
+            { name: "Bakeel Aljaradi", text: "الفندق جميل واجوائه جميله يوجد لديهم حديقة خلفيه بمسبح واستراحه ومطعم...", rating: 4, date: "2026-02-01" },
+            { name: "Amani Al Awadhi", text: "أفضل المرات في صنعاء رائع جداً وتكنولوجيا متقدمة", rating: 5, date: "2026-03-25" },
+            { name: "Sami Ahmed", text: "تجربة سيئة للأسف، الأثاث قديم جداً ولا يستحق 4 نجوم", rating: 1, date: "2026-01-15" }
+
+        ];
+
+        function activateTab(el) {
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+            el.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+        }
+
+        function toggleStats(type, btn) {
+            const panel = document.getElementById('statsPanel');
+            const title = document.getElementById('statTitle');
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            if (type === 'all') {
+
+                panel.classList.remove('show');
+            }
+            else {
+                panel.classList.add('show');
+                title.innerText = type === 'fitness' ? "مرافق لياقة بدنية" : "مرافق الأعمال";
+                document.getElementById('posBar').style.width = type === 'fitness' ? "82%" : "75%";
+            }
+        }
+
+        const sortBtn = document.getElementById('sortBtn');
+        const sortMenu = document.getElementById('sortMenu');
+        sortBtn.onclick = (e) => { e.stopPropagation(); sortMenu.classList.toggle('show'); };
+        document.onclick = () => sortMenu.classList.remove('show');
+
+        function sortReviews(type) {
+            document.getElementById('currentSort').innerText = type;
+            const list = document.getElementById('reviewsList');
+            list.innerHTML = "";
+            let sorted = [...reviewsData];
+            if (type === 'الأحدث') sorted.sort((a, b) => new Date(b.date) - new Date(a.date));
+            if (type === 'أعلى تقييم') sorted.sort((a, b) => b.rating - a.rating);
+            if (type === 'أدنى تقييم') sorted.sort((a, b) => a.rating - b.rating);
+
+            sorted.forEach(rev => {
+                list.innerHTML += `
+                <div class="review-card">
+                    <div style="font-weight:bold">${rev.name}</div>
+                    <div style="color:var(--star-
+
+gold); margin:5px 0">${"★".repeat(rev.rating)}${"☆".repeat(5 - rev.rating)}</div>
+                    <div class="review-text">${rev.text}</div>
+                    <div style="font-size:11px; color:gray; margin-top:5px">${rev.date}</div>
+                </div>`;
+            });
+        }
+        sortReviews('الأكثر فائدة');
+    </script>
+
+</body>
+
+</html>

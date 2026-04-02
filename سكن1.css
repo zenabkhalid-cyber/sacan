@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Tajawal', sans-serif;
+}
+
+.welcome-container {
+    height: 100vh;
+    /* تأكد من وجود صورة الترحيب باسم background_landing.jpg */
+    background-image: url('background_landing.jpg'); 
+    background-image: url(IMG-20260330-WA0050.jpg);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overlay {
+    text-align: center;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 50px;
+    border-radius: 20px;
+    color: white;
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 30px;
+    color: #d2b48c; /* لون بيج */
+}
+
+#btn-transition {
+    background-color: #f5f5dc; /* لون بيج فاتح */
+    color: #3d2b1f;
+    padding: 15px 35px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#btn-transition:hover {
+    background-color: #d2b48c;
+    transform: scale(1.05);
+}

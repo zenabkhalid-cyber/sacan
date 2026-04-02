@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل فندق تاج سبأ - الموقع والخدمات</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --google-blue: #1a73e8;
+            --text-main: #3c4043;
+            --text-secondary: #5f6368;
+            --border-gray: #dadce0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            margin: 0;
+            padding-bottom: 100px;
+            background-color: #fff;
+            color: var(--text-main);
+            text-align: right;
+        }
+
+        .main-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px 40px;
+        }
+
+        /* قسم المعلومات الأساسية - يمين */
+        .about-section {
+            margin-bottom: 30px;
+        }
+
+        .about-title {
+            font-size: 1.4rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .about-text {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+        }
+
+        /* معلومات الاتصال */
+        .contact-list {
+            margin-bottom: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+        }
+
+        /* أزرار التفاعل (الموقع والاتجاهات) */
+        .action-bar {
+            display: flex;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .btn-action {
+            border: 1px solid var(--border-gray);
+            border-radius: 20px;
+            padding: 10px 20px;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--google-blue);
+            background: #fff;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-action:hover {
+            background-color: #f8faff;
+            border-color: var(--google-blue);
+        }
+
+        /* قسم وسائل الراحة - يبدأ من اليمين */
+        .amenities-section {
+            margin-top: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        .info-label {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+        }
+
+        .info-label i {
+            color: var(--text-secondary);
+            font-size: 1.25rem;
+            width: 24px;
+        }
+
+        .free-tag {
+            background-color: #f1f3f4;
+            color: var(--text-secondary);
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-right: 10px;
+        }
+
+        /* شريط الحجز السفلي */
+        .booking-bar {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+
+            background: white;
+            border-top: 1px solid var(--border-gray);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            z-index: 1000;
+        }
+
+        .price-btn {
+            background-color: var(--google-blue);
+            color: white;
+            border: none;
+            padding: 12px 45px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-container">
+
+        <div class="about-section">
+            <h2 class="about-title">عن هذا الفندق</h2>
+            <p class="about-text">
+                يوفر فندق تاج سبأ السياحي إقامة فاخرة مع خدمات متكاملة تشمل غسيل الملابس وتأجير السيارات، بالإضافة إلى
+                مواقف سيارات آمنة للنزلاء.
+            </p>
+
+            <div class="contact-list">
+                <div class="contact-item">
+                    <i class="bi bi-geo-alt"></i>
+                    <span>اليمن، صنعاء، شارع علي عبدالمغني</span>
+                </div>
+
+                <div class="contact-item">
+                    <i class="bi bi-telephone"></i>
+                    <span dir="ltr">+967 1 272 372</span>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button class="btn-action" onclick="handleAction('الموقع الإلكتروني')">
+                    <i class="bi bi-globe"></i> الموقع الإلكتروني
+                </button>
+                <button class="btn-action" onclick="handleAction('الاتجاهات')">
+                    <i class="bi bi-signpost-2"></i> الاتجاهات
+                </button>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="amenities-section">
+            <div class="section-header">
+                <span style="font-size: 1.2rem; font-weight: 500;">وسائل الراحة</span>
+                <i class="bi bi-info-circle" style="font-size: 0.9rem; color: var(--text-secondary);"></i>
+            </div>
+
+            <div class="info-row">
+                <div class="info-label"><i class="bi bi-wifi"></i> اتصال Wi-Fi <span class="free-tag">مجاناً</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-label"><i class="bi bi-egg-fried"></i> مطعم</div>
+            </div>
+            <div class="info-row">
+
+                <div class="info-label"><i class="bi bi-water"></i> حمام سباحة خارجي</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label"><i class="bi bi-p-square"></i> موقف سيارات <span class="free-tag">مجاناً</span>
+                </div>
+            </div>
+            <div class="info-row">
+                <div class="info-label"><i class="bi bi-cup-hot"></i> فطور <span class="free-tag">مجاناً</span></div>
+            </div>
+            <div class="info-row">
+                <div class="info-label"><i class="bi bi-bicycle"></i> صالة رياضية</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="booking-bar">
+        <div style="color: var(--google-blue); font-weight: 500; font-size: 1.1rem;">12–13 أبريل</div>
+        <button class="price-btn">الاطلاع على الأسعار</button>
+    </div>
+
+    <script>
+        function handleAction(type) {
+            if (type === 'الموقع الإلكتروني') {
+                alert('سيتم توجيهك إلى الموقع الرسمي لفندق تاج سبأ...');
+                // window.location.href = 'https://www.google.com'; // ضع الرابط هنا
+            } else if (type === 'الاتجاهات') {
+                alert('جارٍ فتح خرائط جوجل لتحديد المسار إلى الفندق...');
+                // window.open('https://maps.google.com?q=Taj+Sheba+Hotel+Sanaa');
+            }
+        }
+    </script>
+
+</body>
+
+</html>

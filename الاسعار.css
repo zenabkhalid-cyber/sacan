@@ -1,0 +1,83 @@
+
+.google-tabs {
+    display: flex;
+    justify-content: space-around;
+    border-bottom: 1px solid #ddd;
+    direction: rtl;
+}
+
+.tab-item {
+    padding: 12px 5px;
+    color: #70757a;
+    font-size: 14px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+}
+
+.tab-item.active {
+    color: #1a73e8;
+    border-bottom-color: #1a73e8;
+}
+
+
+/* كرت الحجز */
+.booking-card {
+    padding: 20px;
+    direction: rtl;
+    max-width: 600px;
+    margin: auto;
+}
+
+.booking-inputs {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.date-input-box {
+    flex: 2;
+    border: 1px solid #1a73e8;
+    border-radius: 8px;
+    padding: 8px;
+
+    cursor: pointer;
+}
+
+.label-blue {
+    color: #1a73e8;
+    font-size: 11px;
+    display: block;
+}
+
+.date-val {
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.guest-selector {
+    flex: 0.5;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+
+    align-items: center;
+}
+
+#guest-dropdown {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+}
+
+.contact-info {
+    text-align: center;
+    color: #70757a;
+    margin-top: 20px;
+}
+
+.tab-section { display: none; }
+.tab-section.active { display: block; }

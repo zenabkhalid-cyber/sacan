@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الصفحة الثالثة - تأكيد الرمز</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        body {
+            background: #e5e8ee;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .auth-card {
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        .mobile-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .otp-inputs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 25px 0;
+            direction: ltr;
+        }
+
+        .otp-field {
+            width: 45px;
+            height: 50px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            outline: none;
+        }
+
+        .otp-field:focus {
+            border-color: #d2b48c;
+        }
+
+        .beige-btn {
+            background-color: #d2b48c;
+            color: #3d2b1f;
+            border: none;
+            padding: 12px 40px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div class="auth-card">
+        <div class="mobile-icon">📲</div>
+        <h1>أدخل الرمز</h1>
+        <p>قمنا بإرسال رمز التفعيل لرقمك</p>
+        <div class="otp-inputs">
+            <input type="text" maxlength="1" class="otp-field">
+            <input type="text" maxlength="1" class="otp-field">
+            <input type="text" maxlength="1" class="otp-field">
+            <input type="text" maxlength="1" class="otp-field">
+            <input type="text" maxlength="1" class="otp-field">
+        </div>
+        <button id="verify-btn" class="beige-btn">تأكيد والدخول للرابعة</button>
+    </div>
+
+    <script>
+        document.getElementById('verify-btn').addEventListener('click', () => {
+            window.location.href = 'الصفحه الرابعه.html';
+        });
+    </script>
+</body>
+
+</html>

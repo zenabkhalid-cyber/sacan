@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فندق سَكَنْ - الحجز المباشر</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --google-blue: #1a73e8;
+            --border: #dadce0;
+            --text-main: #202124;
+
+            --text-sec: #70757a;
+            --star-gold: #fbbc04;
+            --bg-hover: rgba(26, 115, 232, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            direction: rtl;
+            color: var(--text-main);
+        }
+/*عرض الفندق في المنتصف */
+        .main-wrapper {
+            max-width: 480px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+            padding-bottom: 80px;
+        }
+
+        /* قسم الصور العلوية */
+        .gallery-section {
+            display: flex;
+            height: 180px;
+            gap: 2px;
+        }
+
+        .map-preview {
+            flex: 1;
+            background: #e8eaed url('https://maps.googleapis.com/maps/api/staticmap?center=15.35,44.20&zoom=14&size=300x300&key=AIza') center/cover;
+            cursor: pointer;/*يوحي ان الخريطه قابله للنقر*/
+        }
+
+        .hotel-preview {
+            flex: 2;
+            background: #3c4043 url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=600') center/cover;
+            position: relative; 
+        }
+
+        .photo-count {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        /* تفاصيل الفندق */
+        .hotel-header {
+            padding: 16px;
+        }
+
+        .hotel-header h1 {
+            font-size: 24px;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .stats-row {
+             display: flex;  /*يجعل النجوم في صف واحد */
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+            color: var(--text-sec);
+            margin-top: 8px;
+        }
+
+        .stars {
+            color: var(--star-gold);
+        }
+
+        /* أزرار التفاعل (تأثير الهمس) */
+        .action-bar {
+            display: flex;
+            padding: 15px 0;
+            border-top: 1px solid #f1f3f4;
+        }
+
+        .action-btn {
+            flex: 1;
+            text-align: center;
+            color: var(--google-blue);
+            font-size: 12px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+        }
+
+        .action-btn:active {
+            transform: scale(0.9);
+        }
+
+        .action-btn i {
+            display: block;
+            font-size:22px;
+            margin-bottom: 6px;
+        }
+
+        /* التبويبات */
+        .nav-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding: 0 10px;
+        }
+
+        .tab {
+            padding: 12px 15px;
+            color: var(--text-sec);
+            font-size: 14px;
+            white-space: nowrap;/*منع انقسام الكلام لسطرين*/
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab.active {
+            color: var(--google-blue);
+            border-bottom-color: var(--google-blue);
+            font-weight: 500;
+        }
+
+        /* محرك الحجز والقائمة المنسدلة */
+        .booking-box {
+            padding: 16px;
+            position: relative;
+        }
+
+        .selector-container {
+            display: flex;
+            border: 2px solid var(--google-blue);
+            border-radius: 8px;
+            background: white;
+            z-index: 10;
+            position: relative;
+        }
+
+        .guest-side {
+            padding: 0 10px;
+            border-left: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            background: #fafafa;
+        }
+
+        .guest-select {
+            border: none;
+            background: transparent;
+            font-size: 16px;
+            font-weight: bold;
+            outline: none;
+            cursor: pointer;
+            padding: 10px 5px;
+        }
+
+        .date-side {
+            flex: 1;
+            display: flex;
+            cursor: pointer;
+        }
+
+        .date-side:active {
+            background: var(--bg-hover);
+        }
+
+        .input-block {
+            flex: 1;
+            padding: 8px 10px;
+            text-align: center;
+        }
+
+        .input-block.border-left {
+            border-left: 1px solid var(--border);
+        }
+
+        .blue-lbl {
+            font-size: 10px;
+            color: var(--google-blue);
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .date-val {
+            font-size: 13px;
+            font-weight:
+
+                600;
+        }
+
+        /* التقويم المنبثق */
+        .calendar-popup {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 16px;
+            right: 16px;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 0 0 8px 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+            padding: 15px;
+        }
+
+        .calendar-popup.show {
+            display: block;
+        }
+
+        .cal-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .d-cell {
+            padding: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+
+        .d-cell.active {
+            background: var(--google-blue);
+            color: white;
+        }
+
+        /* قسم المراجعات الجديد (حسب الصورة) */
+        .reviews-section {
+            padding: 20px;
+            border-top: 8px solid #f1f3f4;
+        }
+
+        .rev-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .rating-flex {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .rating-big {
+            font-size: 64px;
+            line-height: 1;
+            font-weight: 400;
+        }
+
+        .bars-container {
+            flex: 1;
+        }
+
+        .bar-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+            font-size: 11px;
+            color: var(--text-sec);
+        }
+
+        .bar-bg {
+            flex: 1;
+            height: 8px;
+            background: #eee;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--star-gold);
+        }
+
+        .stars-summary {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            margin-top: -30px;
+        }
+
+        .search-area {
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .search-area input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border-radius: 25px;
+            border: 1px solid var(--border);
+            outline: none;
+        }
+
+        .search-area i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-sec);
+        }
+
+        .write-rev-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+        }
+
+        .write-link {
+            color: var(--google-blue);
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* الفوتر المثبت */
+
+        .sticky-footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: white;
+            padding: 15px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .book-btn {
+            background: var(--google-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="main-wrapper">
+
+        <div class="gallery-section">
+            <div class="map-preview" onclick="window.open('https://maps.google.com','_blank')"></div>
+            <div class="hotel-preview">
+                <div class="photo-count"><i class="fas fa-layer-group"></i> 14 صفحة</div>
+            </div>
+        </div>
+
+        <div class="hotel-header">
+            <h1>فندق سَكَنْ</h1>
+            <div class="stats-row">
+                <span style="font-weight: bold;">4.2</span>
+                <span class="stars">★★★★☆</span>
+                <span>(1,638) • فندق 4 نجوم</span>
+            </div>
+        </div>
+
+        <div class="action-bar">
+            <div class="action-btn" onclick="location.href='tel:+9671234567' "><i
+                    class="fas fa-phone"></i><span>اتصال</span></div>
+            <div class="action-btn" onclick="window.open('https://maps.google.com','_blank')"><i
+                    class="fas fa-directions"></i><span>الاتجاهات</span></div>
+            <div class="action-btn" onclick="alert('تم نسخ الرابط!')"><i
+                    class="fas fa-share-nodes"></i><span>مشاركة</span></div>
+            <div class="action-btn" onclick="window.open('https://google.com','_blank')"><i
+                    class="fas fa-globe"></i><span>موقع إلكتروني</span></div>
+        </div>
+
+        <div class="nav-tabs">
+            <div class="tab active">نظرة عامة</div>
+            <div class="tab"></div><a href="الاسعار.html">الاسعار</a>
+            <div class="tab active-tab"></div><a href="المراجعات.html">المراجعات</a>
+            <div class="tab"></div><a href="موقع.html">موقع</a>
+            <div class="tab"></div><a href="صور.html">صور</a>
+            <div class="tab"></div><a href="تفاصيل.html">تفاصيل</a>
+
+        </div>
+
+        <div class="booking-box">
+            <div class="selector-container">
+                <div class="guest-side">
+                    <i class="fa-regular fa-user" style="font-size: 14px; color: #5f6368;"></i>
+                    <select class="guest-select">
+                        <option value="1">١</option>
+                        <option value="2" selected>٢</option>
+                        <option value="3">٣</option>
+                        <option value="4">٤</option>
+                        <option value="5">٥</option>
+                        <option value="6">٦</option>
+                        <option value="7">٧</option>
+
+                        <option value="8">٨</option>
+                        <option value="9">٩</option>
+                        <option value="10">١٠</option>
+                        <option value="11">١١</option>
+                        <option value="12">١٢</option>
+                    </select>
+                </div>
+                <div class="date-side" onclick="toggleCal()">
+                    <div class="input-block border-left">
+                        <span class="blue-lbl">تسجيل المغادرة</span>
+                        <span class="date-val" id="outD">31 مارس</span>
+                    </div>
+                    <div class="input-block">
+                        <span class="blue-lbl">إنجاز إجراءات السفر</span>
+                        <span class="date-val" id="inD">30 مارس</span>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="calendar-popup" id="calPop">
+                <div style="text-align: center; font-weight: bold; font-size: 14px;">مارس 2026</div>
+                <div class="cal-grid">
+                    <span class="text-sec" style="font-size: 10px;">س</span><span class="text-sec"
+                        style="font-size: 10px;">ج</span>
+                    <span class="text-sec" style="font-size: 10px;">خ</span><span class="text-sec"
+                        style="font-size: 10px;">أ</span>
+                    <span class="text-sec" style="font-size: 10px;">ث</span><span class="text-sec"
+                        style="font-size: 10px;">ن</span>
+                    <span class="text-sec" style="font-size: 10px;">ح</span>
+
+                    <span class="d-cell">28</span><span class="d-cell">29</span>
+                    <span class="d-cell active" onclick="pick('30 مارس')">30</span>
+                    <span class="d-cell" onclick="pick('31 مارس')">31</span>
+                    <span class="d-cell">1</span><span class="d-cell">2</span><span class="d-cell">3</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reviews-section">
+            <div class="rev-header">
+                <h2 style="font-size: 18px; font-weight: 400;">ملخّص المراجعات على Google</h2>
+                <i class="fa-solid fa-circle-info" style="color:#bdc1c6;"></i>
+            </div>
+
+
+            <div class="rating-flex">
+                <div class="rating-big">4.2</div>
+                <div class="bars-container">
+                    <div class="bar-row"><span>5</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span>4</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 50%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span>3</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 20%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span>2</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 8%;"></div>
+                        </div>
+                    </div>
+                    <div class="bar-row"><span>1</span>
+                        <div class="bar-bg">
+                            <div class="bar-fill" style="width: 5%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stars" style="font-size: 16px;">★★★★☆</div>
+            <div style="font-size: 12px; color: var(--text-sec);">1,638 مراجعة</div>
+
+
+
+
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                مراجعات على مواقع سفر أخرى
+            </div>
+            <div
+                style=" color: #0d0c0c; border-top: 1px solid #0d0c0c; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 25px;">
+                المميزات: </div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _الراحه </div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _الاسترخاء </div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _جاكوزي </div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _مسبح </div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _غرف فاخره</div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _غرف متوسطه الأسعار </div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _مطعم</div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _كوفي</div>
+            <div
+                style="border-top: 1px solid #eee; margin-top: 20px; padding-top: 15px; color: var(--text-sec); font-size: 14px;">
+                _جناح كامل</div>
+
+
+
+
+
+            <div class="write-rev-row">
+                <h2 style="font-size: 20px; font-weight: 400; margin: 0;">المراجعات</h2>
+                <div class="write-link" onclick="alert('كتابة مراجعة...')">
+                    <i class="fa-regular fa-pen-to-square"></i>
+
+                    كتابة مراجعة
+                </div>
+            </div>
+
+            <div class="search-area">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" placeholder="  كتابه المراجعه">
+            </div>
+        </div>
+
+    </div>
+
+    <div class="sticky-footer">
+        <button class="book-btn">الاطلاع على الأسعار</button>
+        <div style="color: var(--google-blue); font-weight: bold; font-size: 14px;">30-31 مارس</div>
+    </div>
+
+
+    <script>
+        // وظيفة فتح/إغلاق التقويم
+        function toggleCal() {
+            const pop = document.getElementById('calPop');
+            pop.classList.toggle('show');
+        }
+
+        // وظيفة اختيار التاريخ
+        function pick(date) {
+            document.getElementById('inD').innerText = date;
+            document.getElementById('calPop').classList.remove('show');
+        }
+
+        // تفاعل التبويبات
+
+
+        document.querySelectorAll('.tab').forEach(t => {
+            t.onclick = function () {
+                document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+            }
+        });
+
+        // إغلاق التقويم عند الضغط خارجه
+        window.onclick = function (event) {
+            if (!event.target.closest('.booking-box')) {
+                document.getElementById('calPop').classList.remove('show');
+            }
+        }
+
+
+
+    </script>
+
+</body>
+
+</html>

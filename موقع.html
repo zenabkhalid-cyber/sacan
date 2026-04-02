@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فندق تاج سبأ - الموقع الجغرافي</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --g-blue: #1a73e8;
+            --g-green: #198754;
+            --g-gray: #5f6368;
+
+        }
+
+        body {
+            background-color: #fff;
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+        }
+
+        /* الحاوية الكبيرة للابتوب */
+        .wrapper {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            border: 1px solid #ddd;
+        }
+
+        /* 1. الخريطة */
+        .map-box iframe {
+            width: 100%;
+            height: 450px;
+            border: 0;
+            display: block;
+        }
+
+        /* 2. شريط التنقل (Tabs) */
+        .tabs-nav {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            background: #fff;
+            position: sticky;
+            top: 0;
+
+            z-index: 1000;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--g-gray);
+            border-bottom: 3px solid transparent;
+            transition: 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--g-blue);
+            border-bottom: 3px solid var(--g-blue);
+        }
+
+        /* 3. حاوية المحتوى */
+        .content-section {
+            padding: 40px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        /* إخفاء الكل افتراضياً */
+        .page.active {
+            display: block;
+        }
+
+        /* إظهار النشط فقط */
+
+        /* تنسيق الحي */
+        .green-txt {
+            color: var(--g-green) !important;
+            font-weight: bold;
+        }
+
+        .rating-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(closest-side, white 85%, transparent 80% 100%),
+                conic-gradient(var(--g-green) 74%, #e9ecef 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            font-weight: bold;
+        }
+
+        .list-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid #f1f3f4;
+        }
+
+        /* تنسيق كرت المطار (طبق الأصل من صورتك) */
+        .airport-card {
+            max-width: 500px;
+            border: 1px solid #dadce0;
+            border-radius: 12px;
+            padding: 25px;
+            background: #fff;
+            margin: 20px 0;
+        }
+
+        .line {
+            height: 1px;
+            background: #eee;
+            margin: 20px 0;
+        }
+
+        /* كروت النشاطات */
+        .act-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .act-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .act-img {
+            height: 180px;
+            background: #f8f9fa;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <div class="map-box">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3847.168759367803!2d44.204683875143!3d15.352458085223366!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1603db6220377e8f%3A0x6b7441588691060e!2z2YHZhtiv2YIg2KrYp9isINiz2KjYpyDYp9mE2LPZitin2K3ZiA!5e0!3m2!1sar!2sye!4v1710000000000"></iframe>
+        </div>
+
+        <div class="tabs-nav">
+            <div class="tab-btn active" onclick="showPage('neighborhood')">الحي</div>
+            <div class="tab-btn" onclick="showPage('activities')">نشاطات مُقترحة</div>
+            <div class="tab-btn" onclick="showPage('airports')">المطارات</div>
+        </div>
+
+        <div class="content-section">
+
+            <div id="neighborhood" class="page active">
+                <h5 class="fw-bold mb-4">نتيجة الموقع الجغرافي للفندق</h5>
+                <div class="row align-items-center mb-4">
+                    <div class="col-9">
+
+                        <p class="fs-5">موقع <span class="green-txt">ممتاز</span> بشكل عام لمشاهدة المعالم السياحية
+                            والاستجمام وتناول الطعام والتجول</p>
+                    </div>
+                    <div class="col-3">
+                        <div class="rating-circle mx-auto">3.7</div>
+                    </div>
+                </div>
+                <div class="list-row">
+                    <span><i class="bi bi-camera fs-5 me-2"></i> موقع <span class="green-txt">ممتاز</span> لقربه من
+                        النشاطات المقترحة</span>
+                    <span class="green-txt">4.9</span>
+                </div>
+                <div class="list-row">
+                    <span><i class="bi bi-egg-fried fs-5 me-2"></i> موقع <span class="green-txt">ممتاز</span> لقربه من
+                        المطاعم</span>
+
+                    <span class="green-txt">4.1</span>
+                </div>
+            </div>
+
+            <div id="activities" class="page">
+                <h5 class="fw-bold mb-4">نشاطات مقترحة</h5>
+                <div class="act-grid">
+                    <div class="act-card shadow-sm">
+                        <div class="act-img"></div>
+                        <div class="p-3">
+                            <div class="fw-bold">1. المسجد الكبير</div>
+                            <div class="text-primary fw-bold">4.7 ★★★★★</div>
+                            <div class="text-muted small">صنعاء القديمة • 6 د</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div id="airports" class="page">
+                <div class="airport-card shadow-sm">
+                    <div class="d-flex justify-content-between">
+                        <div>
+                            <div class="text-muted small">من</div>
+                            <h5 class="fw-bold">مطار عدن الدولي</h5>
+                        </div>
+                        <i class="bi bi-airplane-fill text-primary fs-3" style="transform: rotate(-45deg);"></i>
+                    </div>
+                    <div class="line"></div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div><i class="bi bi-car-front-fill 
+
+me-2 fs-5"></i> سيارة أجرة</div>
+                        <div class="fw-bold fs-5">8 س 5 د</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // 1. إخفاء كل الصفحات
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => p.classList.remove('active'));
+
+            // 2. إزالة اللون الأزرق من كل الأزرار
+            const btns = document.querySelectorAll('.tab-btn');
+
+            btns.forEach(b => b.classList.remove('active'));
+
+            // 3. إظهار الصفحة المطلوبة
+            document.getElementById(pageId).classList.add('active');
+
+            // 4. تفعيل الزر الذي تم الضغط عليه
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+
+</body>
+
+</html>

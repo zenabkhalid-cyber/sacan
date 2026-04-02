@@ -1,0 +1,169 @@
+/* =========================
+   ألوان الموقع (عنابي فخم)
+========================= */
+:root {
+    --burgundy-dark: #3a0a18;
+    --burgundy-main: #7a1f3d;
+    --burgundy-light: #a83b5c;
+    --gold-soft: #d4af37;
+    --text-light: #f7eaea;
+}
+
+/* =========================
+   تنسيق عام
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Tahoma", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--burgundy-dark), var(--burgundy-main));
+    direction: rtl;
+    color: var(--text-light);
+    padding-top: 80px;
+}
+
+/* =========================
+   Navbar
+========================= */
+.navbar {
+    background-color: var(--burgundy-dark);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.navbar-brand {
+    color: var(--gold-soft) !important;
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+    transition: color 0.3s;
+}
+
+.nav-link:hover {
+    color: var(--gold-soft) !important;
+}
+
+/* =========================
+   القوائم المنسدلة
+========================= */
+.dropdown-menu {
+    background-color: #5c162d;
+    border-radius: 15px;
+    border: none;
+    padding: 10px;
+}
+
+.dropdown-item {
+    color: var(--text-light);
+    transition: background-color 0.3s;
+}
+
+.dropdown-item:hover {
+    background-color: var(--burgundy-light);
+    color: #fff;
+}
+
+/* =========================
+   قائمة فرعية (Submenu)
+========================= */
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu .dropdown-menu {
+    top: 0;
+    right: 100%;
+    left: auto;
+    margin-top: -5px;
+    display: none;
+}
+
+.dropdown-submenu:hover .dropdown-menu {
+    display: block;
+}
+
+/* =========================
+   البطاقات (Cards)
+========================= */
+.card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    overflow: hidden;
+    backdrop-filter: blur(8px);
+    transition: transform 0.4s, box-shadow 0.4s;
+    will-change: transform;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+}
+
+/* صور البطاقات */
+.card img {
+    border-radius: 15px;
+    transition: transform 0.5s;
+}
+
+.card:hover img {
+    transform: scale(1.08);
+}
+
+/* =========================
+   الأزرار
+========================= */
+.btn {
+    background: linear-gradient(135deg, var(--burgundy-main), var(--burgundy-light));
+    color: #fff;
+    border-radius: 30px;
+    padding: 10px 25px;
+    border: none;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    background: linear-gradient(135deg, var(--burgundy-light), var(--burgundy-main));
+}
+
+/* =========================
+   Footer
+========================= */
+footer {
+    background-color: var(--burgundy-dark);
+    padding: 40px 0;
+    margin-top: 60px;
+}
+
+footer .form-label {
+    color: var(--gold-soft);
+}
+
+footer input,
+footer textarea {
+    background-color: #5c162d;
+    color: #fff;
+    border-radius: 12px;
+    border: none;
+}
+
+footer input::placeholder,
+footer textarea::placeholder {
+    color: #f0cfdc;
+}
+
+/* =========================
+   تحديد النص
+========================= */
+::selection {
+    background-color: var(--gold-soft);
+    color: var(--burgundy-dark);
+}
